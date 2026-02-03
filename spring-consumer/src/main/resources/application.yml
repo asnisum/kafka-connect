@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: kafka-es-consumer
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: es-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+server:
+  port: 8081
+
+logging:
+  level:
+    com.example.consumer: DEBUG
+    org.springframework.kafka: INFO
+    org.elasticsearch: INFO
